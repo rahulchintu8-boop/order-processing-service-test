@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: order-processing-service
+  cache:
+    cache-names: orders
+    caffeine:
+      spec: maximumSize=10000,expireAfterWrite=10m
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+resilience4j:
+  circuitbreaker:
+    instances:
+      payment:
+        registerHealthIndicator: true
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+      inventory:
+        registerHealthIndicator: true
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+  timelimiter:
+    instances:
+      payment:
+        timeoutDuration: 2s
+      inventory:
+        timeoutDuration: 1s
